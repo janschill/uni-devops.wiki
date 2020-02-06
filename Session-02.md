@@ -2,6 +2,31 @@
 
 ## Refactor ITU-MiniTwit to another language of your choice.
 
+When working with Ruby a convenient way of versioning the releases of Ruby is using the tool `rbenv`. `rbenv` hooks into Ruby commands and determines which Ruby version to use specified by the current working directory, the project. One way, which we will be using, to set the Ruby version is by having a file called `.ruby-version` with the version number as its content, in the root directory. `rbenv` will parse this file and make sure that this version is installed. In combination with `bundler`, which is a tool to install exactly the Gem versions set by the project, a flawless versioning of Ruby and all the project's Gems is given.
+
+Install `rbenv` and `bundler`.
+```bash
+# Installing rbenv
+git clone https://github.com/rbenv/rbenv.git ~/.rbenv
+cd ~/.rbenv && src/configure && make -C src
+echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> ~/.bashrc
+~/.rbenv/bin/rbenv init
+# Make sure this is in your ~/.bashrc: `eval "$(rbenv init -)"
+# If done restart shell to make sure changes are properly loaded
+`
+# Installing ruby-build for list of Ruby versions
+cd ~/.rbenv/plugins/ruby-build
+git pull
+
+# rbenv doctor
+curl -fsSL https://github.com/rbenv/rbenv-installer/raw/master/bin/rbenv-doctor | bash
+
+# Installing bundler
+gem install bundler # make sure it is installed locally using rbenv
+```
+When issues during installation arise or one of the tools is not behaving as expected, refer to the installation guides provided on their GitHub repositories or homepages:
+https://github.com/rbenv/rbenv#basic-github-checkout and https://bundler.io/
+
 ### Refactoring `minitwit.py`
 
 ### Refactoring `flag_tool.c`
