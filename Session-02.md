@@ -16,7 +16,7 @@ We chose to do the refactor with Ruby.
 
 ### Sinatra
 
-Sinatra was recommended by the lecturer. For this reason we are using it, but will report back why this might have been a good fit or not. 
+Sinatra was recommended by the lecturer. For this reason we are using it, but will report back why this might have been a good fit or not. (Also, Sinatra is (as per the documentation) good for small web applications, which is the case for us).
 
 ### Compiling Ruby
 
