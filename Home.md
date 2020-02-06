@@ -1,1 +1,9 @@
-Welcome to the uni-devops wiki!
+Wikipedia
+
+Content
+
+[Session 01](https://github.com/janschill/uni-devops/wiki/Session-01)
+
+[Session 02](https://github.com/janschill/uni-devops/wiki/Session-02)
+
+***
