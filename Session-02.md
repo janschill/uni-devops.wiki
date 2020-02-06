@@ -2,9 +2,11 @@
 
 ## Refactor ITU-MiniTwit to another language of your choice.
 
-When working with Ruby a convenient way of versioning the releases of Ruby is using the tool `rbenv`. `rbenv` hooks into Ruby commands and determines which Ruby version to use specified by the current working directory, the project. One way, which we will be using, to set the Ruby version is by having a file called `.ruby-version` with the version number as its content, in the root directory. `rbenv` will parse this file and make sure that this version is installed. In combination with `bundler`, which is a tool to install exactly the Gem versions set by the project, a flawless versioning of Ruby and all the project's Gems is given.
+### Ruby tools
 
-Install `rbenv` and `bundler`.
+When working with Ruby a convenient way of versioning the releases of Ruby is using the tool `rbenv`. `rbenv` hooks into Ruby commands and determines which Ruby version to use specified by the current working directory, the project. One way, which we will be using, to set the Ruby version is by having a file called `.ruby-version` with the version number as its content, in the root directory. `rbenv` will parse this file and make sure that this version is installed. In combination with `bundler`, which is a tool to install exactly the gem versions set by the project, a flawless versioning of Ruby and all the project's gems is given.
+
+#### Install `rbenv` and `bundler`
 ```bash
 # Installing rbenv
 git clone https://github.com/rbenv/rbenv.git ~/.rbenv
@@ -26,6 +28,9 @@ gem install bundler # make sure it is installed locally using rbenv
 ```
 When issues during installation arise or one of the tools is not behaving as expected, refer to the installation guides provided on their GitHub repositories or homepages:
 https://github.com/rbenv/rbenv#basic-github-checkout and https://bundler.io/
+
+#### How to use
+Run `rbenv install` to install the version specified in the file `.ruby-version` run `bundle` to install the gems from the Gemfile. All done.
 
 ### Refactoring `minitwit.py`
 
