@@ -56,7 +56,7 @@ We chose to do the refactor with Ruby.
 
 #### Roda vs. Sinatra
 
-Roda and Sinatra are web framework written in Ruby that bring a lot of common functionality that is needed to built a small-scale web service. Even though both frameworks are lightweight they are not only just meant for small web service. Both frameworks come with abstraction layer for HTTP routing, which makes it easy and convenient to set up a web services fairly quickly.
+Roda and Sinatra are web frameworks written in Ruby that bring a lot of common functionality that is needed to built a small-scale web service. Even though both frameworks are lightweight they are not only just meant for small web service. Both frameworks come with an abstraction layer for HTTP routing, which makes it easy and convenient to set up a web services fairly quickly.
 The main differences between the routing is, that Roda uses a so called routing tree and Sinatra a list of routes.
 A routing tree allows the nesting of different routes, for example the routing could be nested on the HTTP GET method, and then in there all different routes that should be handle by GET can be set up. Whereas in a list of routes in the worst-case the running time would be O(N) in a routing tree it is O(log n). This means the routing in Roda is faster and allows less code in the sense of DRY. Because variables or methods, whatever is needed, with a list it has to be done in every item. See this comparison for a comprehensive code snippet: [http://roda.jeremyevans.net/compare_to_sinatra.html](http://roda.jeremyevans.net/compare_to_sinatra.html).
 This was the main reason why we chose Roda over Sinatra.
