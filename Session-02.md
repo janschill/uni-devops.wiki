@@ -35,6 +35,8 @@ Run `rbenv install` to install the version specified in the file `.ruby-version`
 ### Refactoring `minitwit.py`
 
 ### Refactoring `flag_tool.c`
+We decided that since we're rewriting the application in ruby, making the control tools into ruby scripts made sense, as this makes for easy sharing of model objects etc.
+The flag_tool makes use of the Sequel gem in order to interact with the database.
 
 ### Refactoring `control.sh`
 The refactoring on control.sh was rather simple. It was all about transforming bash code into ruby code (please have a look at 'Compiling Ruby' section). 
