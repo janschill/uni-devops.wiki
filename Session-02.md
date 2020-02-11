@@ -37,6 +37,7 @@ Run `rbenv install` to install the version specified in the file `.ruby-version`
 ### Refactoring `flag_tool.c`
 
 ### Refactoring `control.sh`
+The refactoring on control.sh was rather simple. It was all about transforming bash code into ruby code (please have a look at 'Compiling Ruby' section). 
 
 ### Making tests work
 
@@ -68,3 +69,4 @@ Unfortunately Ruby code cannot be compiled to byte code. This means for the refa
 ## Start implementing an API for the simulator in your ITU-MiniTwit.
 
 ## Describe Distributed Workflow
+For the distribution of tasks, we are trying to follow a "company system". We are splitting the work into features, that can be pulled from an imaginary backlog board (because the workload is small, we don't need any fancy kanban or scrum board, we just keep track of tasks in our slack channel). From there, we work on the pulled task until it is a finished product, and can be considered as "suitable" for merging into master. Once it reaches this state, we create a pull request to master. Because not everybody gets to work on everything, we have setup a rule on pull request, such as we should always assign all of us to review it. This way, everybody gets to see everything, even tough they hadn't had the chance to work on it.
