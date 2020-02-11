@@ -2,6 +2,9 @@
 
 ## Refactor ITU-MiniTwit to another language of your choice.
 
+### Why ruby ?
+[..]
+
 ### Ruby tools
 
 When working with Ruby a convenient way of versioning the releases of Ruby is using the tool `rbenv`. `rbenv` hooks into Ruby commands and determines which Ruby version to use specified by the current working directory. One way which we will be using to set the Ruby version is by having a file called `.ruby-version` with the version number as its content, in the root directory. `rbenv` will parse this file and make sure that this version is installed. In combination with `bundler`, which is a tool to install exactly the gem versions set by the project, a flawless versioning of Ruby and all the project's gems is given.
