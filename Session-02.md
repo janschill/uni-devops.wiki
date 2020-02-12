@@ -30,15 +30,18 @@ When issues during installation arise or one of the tools is not behaving as exp
 https://github.com/rbenv/rbenv#basic-github-checkout and https://bundler.io/
 
 #### How to use
+
 Run `rbenv install` to install the version specified in the file `.ruby-version` run `bundle` to install the gems from the Gemfile. All done.
 
 ### Refactoring `minitwit.py`
 
 ### Refactoring `flag_tool.c`
+
 We decided that since we're rewriting the application in ruby, making the control tools into ruby scripts made sense, as this makes for easy sharing of model objects etc.
 The flag_tool makes use of the Sequel gem in order to interact with the database.
 
 ### Refactoring `control.sh`
+
 The refactoring on control.sh was rather simple. It was all about transforming bash code into ruby code (please have a look at 'Compiling Ruby' section). 
 
 ### Making tests work
@@ -71,4 +74,5 @@ Unfortunately Ruby code cannot be compiled to byte code. This means for the refa
 ## Start implementing an API for the simulator in your ITU-MiniTwit.
 
 ## Describe Distributed Workflow
-For the distribution of tasks, we are trying to follow a "company system". We are splitting the work into features, that can be pulled from an imaginary backlog board (because the workload is small, we don't need any fancy kanban or scrum board, we just keep track of tasks in our slack channel). From there, we work on the pulled task until it is a finished product, and can be considered as "suitable" for merging into master. Once it reaches this state, we create a pull request to master. Because not everybody gets to work on everything, we have setup a rule on pull request, such as we should always assign all of us to review it. This way, everybody gets to see everything, even tough they hadn't had the chance to work on it.
+
+For the distribution of tasks, we are trying to follow a "company system". We are splitting the work into features, that can be seen in the issues tab on GitHub and also in our Kanban board in the Projects tab. This allows easy assignment of tasks and gives a good overview and the process of tasks. From there, we work on the pulled task until it is a finished product, and can be considered as suitable for merging into master. Once it reaches this state, we create a pull request to master. Because not everybody gets to work on everything, we have setup a rule on pull requests, such as we should always assign all of us to review it. This way, everybody gets to see everything, even tough they hadn't had the chance to work on it. The pushing directly to master is disabled.
