@@ -12,10 +12,13 @@ In the previous session, as part of our refactor, we introduced a database abstr
 Example usage:
 ```ruby
 Follower.where(whom_id: unfollow_user.user_id,
-                            who_id: user.user_id
-                          ).delete
+               who_id: user.user_id).delete
 
+# or
 
+User.new(email: email,
+         username: username,
+         password: BCrypt::Password.create(password)).save_changes
 ```
 
 ### b) Release and deploy your ITU-MiniTwit
