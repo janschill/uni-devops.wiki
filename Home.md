@@ -6,6 +6,6 @@ Content
 
 [Session 02](https://github.com/janschill/uni-devops/wiki/Session-02)
 
-[Session 02](https://github.com/janschill/uni-devops/wiki/Session-03)
+[Session 03](https://github.com/janschill/uni-devops/wiki/Session-03)
 
 ***
