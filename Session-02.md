@@ -76,3 +76,9 @@ Unfortunately Ruby code cannot be compiled to byte code. This means for the refa
 ## Describe Distributed Workflow
 
 For the distribution of tasks, we are trying to follow a "company system". We are splitting the work into features, that can be seen in the issues tab on GitHub and also in our Kanban board in the Projects tab. This allows easy assignment of tasks and gives a good overview and the process of tasks. From there, we work on the pulled task until it is a finished product, and can be considered as suitable for merging into master. Once it reaches this state, we create a pull request to master. Because not everybody gets to work on everything, we have setup a rule on pull requests, such as we should always assign all of us to review it. This way, everybody gets to see everything, even tough they hadn't had the chance to work on it. The pushing directly to master is disabled.
+
+1. Create a new branch
+2. Make your changes
+3. Create Pull Request
+4. Get a review from everyone (so all of us have the chance to have a look at everything)
+5. Merge into master
