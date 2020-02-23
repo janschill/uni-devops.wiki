@@ -8,4 +8,6 @@ Content
 
 [Session 03](https://github.com/janschill/uni-devops/wiki/Session-03)
 
+[Session 04](https://github.com/janschill/uni-devops/wiki/Session-04)
+
 ***
