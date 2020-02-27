@@ -13,9 +13,22 @@ To run the app on a specific port the `p`-flag can be used. Also the environment
 $ rackup -D -E PRODUCTION -p 80 -P server.pid
 ```
 
-### Dockerizing our api and web app
-To stop the problem "it works on my machine" we have dockerized both the Ruby API and the Ruby web app. To dockerize both projects we created a `Dockerfile` which specifies how the docker image should be created. From this image we can create a container
+### Using Rake to run tasks
+
+[Rake](https://github.com/ruby/rake) is the default task-runner for Ruby projects. It is useful for reoccurring and straight-forward tasks that can be easily automated, like: creating and seeding a database, starting the application and exposing it on a web server.
+When the Rake gem is installed, it will look for a `Rakefile` in the root of the project. In there different tasks can be described, which will then be executed:
+
+```bash
+bundle exec rake db:create
 ```
+
+Because the `control.rb` is doing exactly this, it is not needed once Rake is fully implemented with all the functionality the `control.rb` was doing.
+
+### Dockerizing our API and web app
+
+To stop the problem "it works on my machine" we have dockerized both the Ruby API and the Ruby web app. To dockerize both projects we created a `Dockerfile` which specifies how the Docker image should be created. From this image we can create a container
+
+```bash
 docker build -t 'minitwit:1.0' . && docker run -p 80:80 -p 1337:1337 --rm -it minitwit:1.0
 ```
 
