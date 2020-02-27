@@ -18,3 +18,12 @@ To stop the problem "it works on my machine" we have dockerized both the Ruby AP
 ```
 docker build -t 'minitwit:1.0' . && docker run -p 80:80 -p 1337:1337 --rm -it minitwit:1.0
 ```
+
+### Introducing Travis CI
+In order to automate the continuous update of our web application, and in order to perform some test, we have decided to integrate a Continuous Integration tool. In our case, we use Travis, because it had the best learning curve for us all.
+
+#### Workflow through travis
+We have two main branch; Master and Production. The production branch is updated once a week, the night of the release, whereas the Master branch is updated time to time with our new addition. Knowing that, we have setup two stage integration with Travis, called :
+- Test
+- Deploy
+The test build will be trigger every time one of us is trying to open up a pull request on the master and production branch. This way we can unit test the branch automatically and finally skipping the manual testing. For the moment, the test build only build the docker image, and succeed if the image has been created with success. We then have a deploy build, which is triggered only when one of us merge master to production via a PR. This way, a container is build from the PR, and push to dockerhub, and then retrieve from our server to be put up online.
