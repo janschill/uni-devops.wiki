@@ -12,3 +12,9 @@ To run the app on a specific port the `p`-flag can be used. Also the environment
 ```bash
 $ rackup -D -E PRODUCTION -p 80 -P server.pid
 ```
+
+### Dockerizing our api and web app
+To stop the problem "it works on my machine" we have dockerized both the Ruby API and the Ruby web app. To dockerize both projects we created a `Dockerfile` which specifies how the docker image should be created. From this image we can create a container
+```
+docker build -t 'minitwit:1.0' . && docker run -p 80:80 -p 1337:1337 --rm -it minitwit:1.0
+```
