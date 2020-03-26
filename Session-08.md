@@ -8,6 +8,21 @@ It can be used as follows:
 logger = Logger.new('/var/www/log/api.log', 10, 1_024_000)
 logger.info('Initializing API')
 ```
+For this to work on the app and api containers, the following volume lines were added to the docker-compose file in the root:
+```yml
+app:
+    ...
+    volumes:
+      - /root/db:/var/www/db
+      - /root/log:/var/www/log
+    ...
+  api:
+    ...
+    volumes:
+      - /root/db:/var/www/db
+      - /root/log:/var/www/log
+    ...
+```
 In order to easily browse these logs we also introduced the ELK stack, which consists of Elastisearch for searching and querying the logs, logstash for ingesting the logs from the log files and Kibana for visualizing the logs. These 3 instances are run in docker containers as described in the docker-compose file in the logging_elk directory.
 The configuration of logstash is as follows:
 ``` conf
@@ -18,16 +33,15 @@ input {
     }
 }
 
-## Add your filters / logstash plugins configuration here
-
 output {
 	elasticsearch {
 		hosts => "elasticsearch:9200"
 		user => "elastic"
-		password => "secret"
+		password => "    "
 	}
 }
 
 ```
+The configuration tells logstash to look for log files in the /usr/share/logstash/log/ folder and output them to the elastisearch instance running on port 9200.
 
 ## 2) SLA
