@@ -8,6 +8,8 @@ It can be used as follows:
 logger = Logger.new('/var/www/log/api.log', 10, 1_024_000)
 logger.info('Initializing API')
 ```
+App/Api logging happens in the files app.log and api.log, respectively.
+Furthermore, we are also using the Rack middleware logger, in order to log all requests to the API/APP. Logging of these requests happen in the file access.log.
 For this to work on the app and api containers, the following volume lines were added to the docker-compose file in the root:
 ```yml
 app:
