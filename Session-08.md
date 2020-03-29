@@ -1,6 +1,6 @@
 # Session 08
 
-## 1) Add Logging and Elk stack
+## Add Logging and Elk stack
 In order to do simple logging we're using the standard ruby 'logger' gem.
 It allows simple logging to a file.
 It can be used as follows:
@@ -46,4 +46,8 @@ output {
 ```
 The configuration tells logstash to look for log files in the /usr/share/logstash/log/ folder and output them to the elastisearch instance running on port 9200.
 
-## 2) SLA
+## SLA
+
+## Software Maintenance
+
+In order to use subdomains with our current server environment we introduced a reverse proxy using NGINX. This is done by extending the configuration of NGINX using the Docker image `jwilder/nginx-proxy`.
