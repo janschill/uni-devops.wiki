@@ -23,9 +23,11 @@ The metrics endpoint is exposed to the public, allowing anyone to collect the mo
 
 - API is not checking the Authorization Header
 
-The API does not check the authorization header, allowing anyone to make requests to the api.
+The API does not check the authorization header, allowing anyone to make requests to the api. This is a problem since we can post messages on behalf of all users without any password: `requests.post("http://46.101.119.181:11501/api/msgs/abc", data=json.dumps({"content": "I don't have the password"}),
+ headers=HEADERS)`
 
 - Elastic / Kibana credentials in plaintext
-
+`http://elastic:wpv47zN8@134.209.245.96:9200`
+`http://134.209.245.96:5601/`
 The credentials for Elastisearch are stored in plaintext in the repository, allowing anyone to log into Kibana and look at the system logs.
 
