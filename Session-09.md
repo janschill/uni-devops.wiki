@@ -6,6 +6,11 @@ We implemented our own Gem called Stalker. It can be configured to hit multiple 
 
 ## 2. Pen Test Your System
 
+When testing our system we found out that:
+
+1. Sanitization of inputs not done
+2. Password checks in login was done wrongly
+
 ## 3. Test the Security of Your Monitored Team
 Found vulnerabilities during penetration testing of http://46.101.119.181:11501/ and http://46.101.119.181:11501/api
 - Verbose error messages
