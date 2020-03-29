@@ -13,12 +13,39 @@ When testing our system we found out that:
 
 ## Test the Security of Your Monitored Team
 Found vulnerabilities during penetration testing of http://46.101.119.181:11501/ and http://46.101.119.181:11501/api
-- Verbose error messages
-
+- Verbose error messages  
+```
+WebApplication.Exceptions.UnknownUserException: Unknown user with username: $asd
+   at WebApplication.Services.UserService.GetUserFromUsername(String username, CancellationToken ct) in /src/WebApplication/Services/UserService.cs:line 60
+   at WebApplication.Controllers.TimelineController.UserTimeline(String username, CancellationToken ct) in /src/WebApplication/Controllers/TimelineController.cs:line 130
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|24_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|19_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|6_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at WebApplication.Startup.<>c.<<Configure>b__3_2>d.MoveNext() in /src/WebApplication/Startup.cs:line 152
+--- End of stack trace from previous location where exception was thrown ---
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Prometheus.HttpMetrics.HttpRequestDurationMiddleware.Invoke(HttpContext context)
+   at Prometheus.HttpMetrics.HttpRequestCountMiddleware.Invoke(HttpContext context)
+   at Prometheus.HttpMetrics.HttpInProgressMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddleware.Invoke(HttpContext context)
+```
 Server errors produce very verbose error messages which may reveal sensitive information about the structure of the application.
 
 - Metrics endpoint exposed
 
+`http://46.101.119.181:11501/metrics`  
 The metrics endpoint is exposed to the public, allowing anyone to collect the monitoring information about the app.
 
 - API is not checking the Authorization Header
@@ -27,7 +54,8 @@ The API does not check the authorization header, allowing anyone to make request
  headers=HEADERS)`
 
 - Elastic / Kibana credentials in plaintext
-`http://elastic:wpv47zN8@134.209.245.96:9200`
-`http://134.209.245.96:5601/`
+
+`http://elastic:wpv47zN8@134.209.245.96:9200`  
+`http://134.209.245.96:5601/`  
 The credentials for Elastisearch are stored in plaintext in the repository, allowing anyone to log into Kibana and look at the system logs.
 
