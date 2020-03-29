@@ -25,4 +25,4 @@ User.new(email: email,
 ### b) Release and deploy your ITU-MiniTwit
 
 ## Log dependencies of your ITU-MiniTwit
-A dependency graph of the minitwit application is maintained in the `release-xx/graphviz.txt` file (release-03 and onwards). The contents of the file can be used as input for the Graphviz tool (online version available at: [http://www.webgraphviz.com/](http://www.webgraphviz.com/)) 
+A dependency graph of the MiniTwit application is maintained in the `release-xx/graphviz.txt` file (release-03 and onwards). The contents of the file can be used as input for the Graphviz tool (online version available at: [http://www.webgraphviz.com/](http://www.webgraphviz.com/)) 
