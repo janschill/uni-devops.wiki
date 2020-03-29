@@ -24,3 +24,8 @@ The metrics endpoint is exposed to the public, allowing anyone to collect the mo
 - API is not checking the Authorization Header
 
 The API does not check the authorization header, allowing anyone to make requests to the api.
+
+- Elastic / Kibana credentials in plaintext
+
+The credentials for Elastisearch are stored in plaintext in the repository, allowing anyone to log into Kibana and look at the system logs.
+
