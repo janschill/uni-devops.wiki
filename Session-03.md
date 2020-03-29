@@ -1,11 +1,11 @@
 # Session 03
 
-## 1) Final refactor of ITU-MiniTwit-API
+## Final refactor of ITU-MiniTwit-API
 
-We refactored the minitwit simulator api to use ruby with the routing library Roda, just like the main application. The API allows an ongoing simulator to run requests against our backend in order to ensure continued functionality. The API also uses the Sequel database abstraction layer which makes it possible to reuse the model classes defined in the refactor of the application. 
+We refactored the MiniTwit simulator API to use Ruby with the routing library Roda, just like the main application. The API allows an ongoing simulator to run requests against our backend in order to ensure continued functionality. The API also uses the Sequel database abstraction layer which makes it possible to reuse the model classes defined in the refactor of the application. 
 The choice of using Roda seemed natural as the main application uses it as well. This allows us to run the application and the API without introducing more dependencies into the project. Also, it makes sense when you consider the overhead of making sure all developers are familiar with potentially newly introduced frameworks.
 
-## 2) Continue refactoring of your ITU-MiniTwit
+## Continue refactoring of your ITU-MiniTwit
 
 ### a) Introduce a DB abstraction layer in your ITU-MiniTwit
 
@@ -24,5 +24,5 @@ User.new(email: email,
 
 ### b) Release and deploy your ITU-MiniTwit
 
-## 3) Log dependencies of your ITU-MiniTwit
+## Log dependencies of your ITU-MiniTwit
 A dependency graph of the minitwit application is maintained in the `release-xx/graphviz.txt` file (release-03 and onwards). The contents of the file can be used as input for the Graphviz tool (online version available at: [http://www.webgraphviz.com/](http://www.webgraphviz.com/)) 
