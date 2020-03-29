@@ -10,10 +10,10 @@ Found vulnerabilities during penetration testing of http://46.101.119.181:11501/
 
 Server errors produce very verbose error messages which may reveal sensitive information about the structure of the application.
 
-- metrics endpoint exposed
+- Metrics endpoint exposed
 
 The metrics endpoint is exposed to the public, allowing anyone to collect the monitoring information about the app.
 
-- api is not checking the Authorization Header
+- API is not checking the Authorization Header
 
 The API does not check the authorization header, allowing anyone to make requests to the api.
