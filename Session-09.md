@@ -9,4 +9,4 @@
 ### 
 - Verbose error messages
 - metrics endpoint exposed
-
+- api is not checking the Authorization Header
