@@ -5,3 +5,8 @@
 ## 2. Pen Test Your System
 
 ## 3. Test the Security of Your Monitored Team
+
+### 
+- Verbose error messages
+- metrics endpoint exposed
+
