@@ -2,7 +2,7 @@
 
 ## 1. Start Monitoring Each Others SLA
 
-a
+We implemented our own Gem called Stalker. It can be configured to hit multiple website in a given frequency. This allows us to deploy it to our server and then run it. It requests to the give websites and logs the returned HTTP status code and the response time. These log files will allow us to verify the stated SLA of any given team. It also allows us to ensure that we are holding up to our SLA.
 
 ## 2. Pen Test Your System
 
