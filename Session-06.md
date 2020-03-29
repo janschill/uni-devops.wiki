@@ -8,7 +8,7 @@ TODO: add more information
 
 ## Software Maintenance
 
-We took this forced software maintenance as a chance to re-think the way our system is built. Before it, the API and APP were contained into a single container. This kind of architecture is trouble maker because we would always need to shutdown the APP and the API in order to issue a new version for one of them. We thus have decided to issue two container for the APP and the API respectively. This way it is easier to deploy them and to fix an issue on the go if we ever have a problem
+We took this forced software maintenance as a chance to re-think the way our system is built. Before it, the API and APP were contained into a single container. This kind of architecture is trouble maker because we would always need to shutdown both the APP and the API in order to issue a new version for one of them. We thus have decided to build two container for the APP and the API respectively. This way it is easier to deploy them and fix issues on the go. 
 
 ## Presentation
 
