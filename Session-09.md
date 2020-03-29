@@ -6,7 +6,7 @@
 
 ## 3. Test the Security of Your Monitored Team
 
-### 
+### Found vulnerabilities during pen testing of http://46.101.119.181:11501/ and http://46.101.119.181:11501/api
 - Verbose error messages
 - metrics endpoint exposed
 - api is not checking the Authorization Header
