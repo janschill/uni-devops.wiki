@@ -2,6 +2,8 @@
 
 ## Refactoring for Clean Subsystem Interfaces
 
+Writing a Web API using [OpenAPI](https://www.openapis.org/) is a method of describing in a unified way a REST API written in any programming language. With a valid OpenAPI specification APIs and clients to consume this API can be generated automatically in a number of programming languages. This makes the specification highly valuable. In an industry where a lot of different programming languages, opinions, styles and also untrained or less experienced developers exist, it makes sense to introduce standards that need to be met. This is exactly what this specification is doing and why we also are using it. It makes APIs cleaner, less error-prone, more unified with APIs written by others (that are also using OpenAPI), and thus improving the work with APIs.
+
 ## Enhance your CI Pipelines with at least two static analysis tools
 
 We introduced two static code analysis tools.
