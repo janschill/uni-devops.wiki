@@ -16,10 +16,44 @@ Afterwards we can collect e.g, the number of requests to a specific endpoint in 
 http_requests_counter.increment(labels: { endpoint: r.path, method: r.request_method })
 http_response_duration_histogram.observe(Time.now - response_start_time, labels: { endpoint: r.path, method: r.request_method })
 ```
+In order to make these metrics accesible to the prometheus container running on our server, we use the exporter middleware that is a part of the prometheus-client gem. The is setup in the config.ru file of the respective application:
+```ruby
+require 'prometheus/middleware/exporter'
+use Prometheus::Middleware::Exporter
+```
+This middleware creates a /metrics endpoint in the application which gives access to all the gathered metrics.
+The prometheus container collects metrics from a number of monitored applications, which is specified in the prometheus.yml file:
 
-To start off we added some basic logging by attaching a middleware to our application boot file. This will write every access that is happening to a log file. This can then used to identify high frequency of requests or other interesting metrics.
+```yml
+global:
+  scrape_interval: 60s
+  evaluation_interval: 60s
 
-TODO: add more information
+  external_labels:
+    monitor: "codelab-monitor"
+
+rule_files:
+  - "prometheus.rules.yml"
+
+scrape_configs:
+  - job_name: "itu-minitwit-app"
+
+    static_configs:
+      - targets: ["devops_minitwit_app:80"]
+        labels:
+          group: "production"
+
+  - job_name: "itu-minitwit-api"
+
+    static_configs:
+      - targets: ["devops_minitwit_api:1337"]
+        labels:
+          group: "production"
+```
+Here, at an interval of 60 seconds, the prometheus container will scrape the specified targets' metrics endpoint. The targets in our case, are the app and the api.
+
+Lastly, in order to visualize the metrics gathered by prometheus, we are also running a Grafana container, which is accesible on port 3000. Here, after setting the prometheus container as the data source, we use the visualization capabilities of Grafana in order to display different information about the state of the monitored systems.
+
 
 ## Software Maintenance
 
