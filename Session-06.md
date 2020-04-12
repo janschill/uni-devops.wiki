@@ -2,6 +2,16 @@
 
 ## Add Monitoring to Your Systems
 
+We implemented monitoring using Prometheus for metrics scraping and Grafana for metrics visualization.
+In order to easily collect metrics in our Ruby application, we use the prometheus-client gem. We use it in our application as follows:
+`
+prometheus = Prometheus::Client.registry
+    http_requests_counter = prometheus.counter(:minitwit_app_http_requests, docstring: 'A counter of HTTP requests made to enpoints of the app', labels: %i[method endpoint])
+    cpu_load_gauge = prometheus.gauge(:minitwit_app_cpu_load, docstring: 'A gauge of CPU load')
+    http_response_duration_histogram = prometheus.histogram(:minitwit_app_http_response_duration, docstring: 'A histogram tracking http response time', labels: %i[method endpoint])
+`
+
+
 To start off we added some basic logging by attaching a middleware to our application boot file. This will write every access that is happening to a log file. This can then used to identify high frequency of requests or other interesting metrics.
 
 TODO: add more information
