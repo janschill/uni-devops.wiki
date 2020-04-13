@@ -59,3 +59,7 @@ The API does not check the authorization header, allowing anyone to make request
 `http://134.209.245.96:5601/`  
 The credentials for Elastisearch are stored in plaintext in the repository, allowing anyone to log into Kibana and look at the system logs.
 
+## Notes
+We noticed issues accessing our minitwit site on the 13th of April. At random, we would sometimes get the error `uninitialized constant MiniTwit::App::Error Did you mean? IOError Errno` when making requests. We have been noticing a very high memory usage ever since deploying the ELK stack to our server. We theorize this as potentially being the source of the issue. Our DigitalOcean droplet only has access to 1GB of RAM, which makes this a problem slightly tricky to fix. The ELK stack appears to be consuming a constant 25% of our available memory.
+
+
