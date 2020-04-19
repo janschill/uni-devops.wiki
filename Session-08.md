@@ -1,5 +1,3 @@
-# Session 08
-
 ## Add Logging and Elk stack
 In order to do simple logging we're using the standard ruby 'logger' gem.
 It allows simple logging to a file.
