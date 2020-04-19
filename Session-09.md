@@ -61,5 +61,7 @@ The credentials for Elastisearch are stored in plaintext in the repository, allo
 
 ## Notes
 We noticed issues accessing our minitwit site on the 13th of April. At random, we would sometimes get the error `uninitialized constant MiniTwit::App::Error Did you mean? IOError Errno` when making requests. We have been noticing a very high memory usage ever since deploying the ELK stack to our server. We theorize this as potentially being the source of the issue. Our DigitalOcean droplet only has access to 1GB of RAM, which makes this a problem slightly tricky to fix. The ELK stack appears to be consuming a constant 25% of our available memory.
+Edit:
+This turned out to be a bug in the error logging code that was hiding the actual error. The actual error turned out to be `SQLite3::BusyException: database is locked`. As the API is getting a lot of requests, and the APP isn't, the API has the lock on the database file almost the entire time. This was why we were getting nondeterministic results. In session 10, we are migrating to a managed database, and we hope that this will resolve the issue.
 
 
