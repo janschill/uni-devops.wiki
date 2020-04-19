@@ -1,5 +1,3 @@
-# Session 02
-
 ## Refactor ITU-MiniTwit to another language of your choice.
 
 ### Ruby tools
