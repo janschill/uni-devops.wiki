@@ -1,5 +1,3 @@
-# Session 06
-
 ## Add Monitoring to Your Systems
 
 We implemented monitoring using Prometheus for metrics scraping and Grafana for metrics visualization.
