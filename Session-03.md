@@ -1,5 +1,3 @@
-# Session 03
-
 ## Final refactor of ITU-MiniTwit-API
 
 We refactored the MiniTwit simulator API to use Ruby with the routing library Roda, just like the main application. The API allows an ongoing simulator to run requests against our backend in order to ensure continued functionality. The API also uses the Sequel database abstraction layer which makes it possible to reuse the model classes defined in the refactor of the application. 
