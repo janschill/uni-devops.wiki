@@ -1,5 +1,3 @@
-# Session 10
-
 ## Task
 
 * create a high-available setup with hot and standby server for your MiniTwit, or you don't need to replicate the load balancer too; suffices to replicate your server
