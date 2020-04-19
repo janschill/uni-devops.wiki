@@ -1,5 +1,3 @@
-# Session 05
-
 ## Information of system
 
 |   |Result|Query|
