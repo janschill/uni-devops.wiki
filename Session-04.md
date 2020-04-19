@@ -1,5 +1,3 @@
-# Session 04
-
 ## Complete implementing an API for the simulator in your ITU-MiniTwit.
 
 ## Creating a CI/CD setup for your ITU-MiniTwit.
